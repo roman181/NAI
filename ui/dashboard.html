@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NClaw Nexus – Kommandozentrale</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#141e2e;--line:#29364c;--text:#edf3ff;--muted:#91a0b7;--cyan:#62e6dc;--violet:#9d8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#263a60,transparent 45%),var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+header{padding:22px clamp(18px,4vw,54px);border-bottom:1px solid var(--line);background:#0a101deF;position:sticky;top:0}.brand{font-weight:800;letter-spacing:.1em}.brand b{color:var(--cyan)}
+main{max-width:1400px;margin:auto;padding:30px clamp(18px,4vw,54px)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:10px 0}h2{font-size:21px;margin:0 0 5px}h3{margin:10px 0 2px}.muted{color:var(--muted)}.stats,.grid,.bundles,.architecture{display:grid;gap:12px}.stats{grid-template-columns:repeat(4,1fr);margin:26px 0}.stat,.panel,.card{background:linear-gradient(145deg,#172337,#101827);border:1px solid var(--line);border-radius:15px}.stat,.panel,.card{padding:17px}.stat strong{font-size:29px;display:block}.stat span,.small{font-size:12px;color:var(--muted)}.panel{margin:16px 0}.grid{grid-template-columns:repeat(3,1fr);margin-top:16px}.bundles{grid-template-columns:repeat(4,1fr);margin-top:16px}.role{color:var(--cyan);font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips span{font:11px ui-monospace,monospace;background:#202d42;border:1px solid #30415b;border-radius:6px;padding:4px 7px}.architecture{grid-template-columns:repeat(3,1fr);margin-top:15px}.architecture div{padding:13px;border:1px solid var(--line);border-radius:9px}.notice{margin-top:15px;padding:13px 15px;border-left:3px solid var(--violet);background:#191d31;border-radius:7px}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.pill{border:1px solid #34515c;color:var(--cyan);padding:4px 9px;border-radius:99px;font-size:11px}footer{margin-top:30px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.bundles{grid-template-columns:repeat(2,1fr)}.architecture{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.grid,.bundles,.architecture{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand">NCLAW <b>◆</b> NEXUS <span class="small">/ v3.2.0</span></div></header>
+<main><div class="eyebrow">Nexus Control Plane</div><h1>Kommandozentrale</h1>
+<p class="muted">Konfigurationsübersicht aus den versionierten NClaw-Nexus-Projektdateien. Keine Live-Telemetrie und keine Backend-Verbindung.</p>
+<section class="stats"><div class="stat"><strong>15</strong><span>Agentenprofile</span></div><div class="stat"><strong>8</strong><span>Skill-Bundles</span></div><div class="stat"><strong>32</strong><span>explizit gelistete Skills</span></div><div class="stat"><strong>58</strong><span>Skills als Gesamtumfang in der Quellbeschreibung</span></div></section>
+<section class="panel"><div class="head"><div><div class="eyebrow">Agent Pool</div><h2>15 spezialisierte Agenten</h2><div class="small">Rollen und Token-Budgets laut agents/profiles.json</div></div><span class="pill">15 PROFILE</span></div><div class="grid" id="agents"></div></section>
+<section class="panel"><div class="head"><div><div class="eyebrow">Capability Registry</div><h2>8 Skill-Bundles</h2><div class="small">In skills/registry.json explizit aufgeführte Einträge</div></div><span class="pill">32 NAMEN</span></div><div class="bundles" id="bundles"></div><div class="notice"><b>Datenabgleich:</b> Die Quelldokumentation nennt 58 Skills. Die aktuelle Registry enthält 32 einzeln benannte Skills. Die weiteren 26 sind in den verfügbaren Repository-Dateien nicht spezifiziert und werden hier nicht erfunden.</div></section>
+<section class="panel"><div class="eyebrow">System Design</div><h2>Architektur-Komponenten</h2><div class="architecture">
+<div><b>Dispatcher & Economy</b><div class="small">Aufgabenrouting, Agentenauswahl und Token-Budgets</div></div><div><b>Gate & Ethos</b><div class="small">Aktionsklassifizierung und Policy-Prüfung</div></div><div><b>Sandmann Sandbox</b><div class="small">Statische Prüfung und Quarantäne</div></div><div><b>Memory Store</b><div class="small">Persistente Fakten und Retrieval</div></div><div><b>Workspace Tools</b><div class="small">Begrenzte Dateioperationen</div></div><div><b>TokenGuard</b><div class="small">Token-Abrechnung und Context-Handoff</div></div><div><b>Federation</b><div class="small">Synchronisation zwischen Knoten</div></div><div><b>Healer</b><div class="small">Backups, Retries und Hardwarechecks</div></div><div><b>Model Adapter & UI</b><div class="small">Ollama/optionale Cloud-Provider und Browser-UI</div></div></div>
+<div class="notice">Die Architektur beschreibt vorgesehene Verantwortlichkeiten. Laut IMPLEMENTATION_STATUS.md ist die Runtime noch nicht vollständig rekonstruiert. Diese Seite ist ein Konfigurations-Dashboard, kein Nachweis aktiver Dienste.</div></section>
+<footer>Quelle: roman181/NAI · agents/profiles.json · skills/registry.json · docs/ARCHITECTURE.md · docs/IMPLEMENTATION_STATUS.md</footer></main>
+<script>
+const agents=[
+["Nexus","Zentrale Orchestrierung","10.000","Orchestrierung, Routing und Koordination"],
+["Sandmann","Sandbox & Sicherheitsprüfung","6.000","Eingaben und isolierte Ausführung prüfen"],
+["Rea","Repository-Analyse & Recherche","6.000","Repositories und technische Quellen analysieren"],
+["Watcher","UI- und Log-Monitoring","4.000","Oberfläche und Ereignisprotokolle überwachen"],
+["Haimaker","Provider-Bridge & Model-Routing","4.000","Modellanbieter verbinden und routen"],
+["Atlas","Infrastruktur & Deployment","6.000","Infrastruktur und Bereitstellung"],
+["Loki","Red-Team & Security","6.000","Angriffssimulation und Sicherheitsprüfung"],
+["Iris","UI/UX & Design","5.000","Oberflächen und Interaktionen gestalten"],
+["Kai","Dokumentation & Wissensmanagement","6.000","Wissen dokumentieren und organisieren"],
+["Vera","Quality Gate & Review","6.000","Qualitätsprüfung und Freigabe"],
+["Zeta","Testing","6.000","Tests und Testautomatisierung"],
+["Orion","Open-Source- & Paper-Recherche","5.000","Open-Source- und wissenschaftliche Recherche"],
+["Nova","Audio, TTS/STT & Vision","4.000","Audio-, Sprach- und Bildverarbeitung"],
+["Pulse","System-Monitoring","4.000","Systemzustand und Metriken"],
+["Echo","Feedback & Optimierung","4.000","Feedback-Schleifen und Optimierung"]];
+const bundles={DevOps:["fs","shell","proot","git","sync"],Research:["findarepo","gitsummarize","deeprepo","arxiv"],Media:["image","audio","tts","stt","vision"],Security:["scanner","audit","red-team","cve-lookup"],Coding:["opencode","snippet","review","test-gen"],Memory:["shard-sync","retrieval","backup"],Meta:["reflection","confidence","goals"],Lang:["de","en","es","tr"]};
+document.querySelector("#agents").innerHTML=agents.map(([n,r,b,d])=>'<article class="card"><div class="small">● PROFIL GELADEN · KEIN LIVE-STATUS</div><h3>'+n+'</h3><div class="role">'+r+'</div><p class="muted">'+d+'</p><div class="small">Token-Budget laut Profil <b>'+b+'</b></div></article>').join("");
+document.querySelector("#bundles").innerHTML=Object.entries(bundles).map(([n,ss])=>'<article class="card"><h3>'+n+'</h3><div class="chips">'+ss.map(s=>'<span>'+s+'</span>').join("")+'</div><div class="small">'+ss.length+' benannte Skills</div></article>').join("");
+</script></body></html>
