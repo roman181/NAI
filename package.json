@@ -1,0 +1,13 @@
+{
+  "name": "nclaw-nexus",
+  "version": "3.2.0",
+  "description": "Local-first multi-agent assistant framework scaffold",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node core/nexus.js",
+    "ui": "node ui/server.js",
+    "test": "node --test"
+  },
+  "license": "Apache-2.0"
+}
