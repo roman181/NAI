@@ -1,0 +1,19 @@
+{
+  "agents": [
+    {"id":"nexus","name":"Nexus","role":"Central orchestrator","budget":10000},
+    {"id":"sandmann","name":"Sandmann","role":"Sandbox and security inspection","budget":6000},
+    {"id":"rea","name":"Rea","role":"Repository analysis and research","budget":6000},
+    {"id":"watcher","name":"Watcher","role":"UI and log monitoring","budget":4000},
+    {"id":"haimaker","name":"Haimaker","role":"Provider bridge and model routing","budget":4000},
+    {"id":"atlas","name":"Atlas","role":"Infrastructure and deployment","budget":6000},
+    {"id":"loki","name":"Loki","role":"Red-team and security","budget":6000},
+    {"id":"iris","name":"Iris","role":"UI/UX and design","budget":5000},
+    {"id":"kai","name":"Kai","role":"Documentation and knowledge management","budget":6000},
+    {"id":"vera","name":"Vera","role":"Quality gate and review","budget":6000},
+    {"id":"zeta","name":"Zeta","role":"Testing","budget":6000},
+    {"id":"orion","name":"Orion","role":"Open-source and paper research","budget":5000},
+    {"id":"nova","name":"Nova","role":"Audio, TTS/STT and vision","budget":4000},
+    {"id":"pulse","name":"Pulse","role":"System monitoring","budget":4000},
+    {"id":"echo","name":"Echo","role":"Feedback loop and optimization","budget":4000}
+  ]
+}
