@@ -1,0 +1,12 @@
+{
+  "bundles": {
+    "devops": ["fs", "shell", "proot", "git", "sync"],
+    "research": ["findarepo", "gitsummarize", "deeprepo", "arxiv"],
+    "media": ["image", "audio", "tts", "stt", "vision"],
+    "security": ["scanner", "audit", "red-team", "cve-lookup"],
+    "coding": ["opencode", "snippet", "review", "test-gen"],
+    "memory": ["shard-sync", "retrieval", "backup"],
+    "meta": ["reflection", "confidence", "goals"],
+    "lang": ["de", "en", "es", "tr"]
+  }
+}
