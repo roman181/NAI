@@ -1,62 +1,81 @@
 # NClaw Nexus v3.2.0
 
-A local-first multi-agent assistant framework concept, prepared from the supplied project specification.
+Local-first Multi-Agent-Framework – derzeit als dokumentiertes Bootstrap-Projekt mit responsivem Dashboard.
 
-> **Implementation status:** The uploaded `tt.txt` is a flattened text export with project descriptions and fragments of a file-generation script, not a clean, complete source tree. This repository starts with a documented bootstrap and preserves the original export under `docs/ORIGINAL_SOURCE.txt` once it is added. The full runtime is not yet reconstructed or verified. Do not treat described features as implemented guarantees.
+> **Wichtiger Status:** Die ursprüngliche Projektquelle liegt nur als flacher, unvollständiger Text-Export vor. Die vollständige Runtime ist nicht rekonstruiert. Die Agenten- und Skill-Angaben sind Konfigurations-/Planungsdaten, keine Zusicherung laufender Agenten. Die UI zeigt statische Repository-Daten; sie besitzt derzeit kein Live-Backend.
 
-## Intended capabilities
+## Funktionen dieses Repository-Stands
 
-- 15 specialist agents and a central dispatcher
-- 58 modular skills in 8 bundles
-- token/economy budgets and context handoff
-- Sandmann inspection and quarantine workflow
-- persistent memory and retrieval
-- explicit approval gates for side-effecting actions
-- Ollama-first model routing with optional cloud fallback
-- optional web UI, Telegram bridge and federation sync
-- Termux-aware thermal and battery safeguards
+- Responsives Dashboard für Desktop, Tablet und Smartphone
+- 15 Agentenprofile und 8 Skill-Bundles
+- 32 einzeln benannte Skills in der Registry; die Projektbeschreibung nennt 58 Skills insgesamt
+- Dokumentierte Architektur- und Sicherheitsgrenzen
+- Node.js-Setup-Prüfung für Windows, Linux und macOS
+- GitHub Actions CI mit Node.js 20+
 
-## Layout
+## Voraussetzungen
 
-```text
-agents/       Agent profiles
-config/       Environment configuration
-core/         Orchestration and policy gates
-docs/         Architecture and implementation notes
-memory/       Memory module boundary
-models/       Model adapters
-sandbox/      Inspection and quarantine boundary
-skills/       Skill registry
-state/        Runtime state (not committed)
-tests/        Automated tests
-tokenguard/   Token accounting and handoff
-tools/        Workspace tools
-ui/           Local web interface
-workspace/    Sandboxed workspace
-```
+- Node.js 20 oder neuer (inklusive npm)
+- Git
+- Optional: Ollama für eine spätere lokale Modellanbindung (noch nicht mit der Runtime verbunden)
 
-## Requirements
+## Schnellinstallation
 
-- Node.js 20+
-- npm
-- Optional: Ollama for local inference
-
-## Setup
-
-```bash
+Linux/macOS:
+~~~bash
 git clone https://github.com/roman181/NAI.git
 cd NAI
-cp .env.example .env
-npm install
-npm test
-```
+bash scripts/setup.sh
+~~~
 
-The runtime entry point is intentionally a placeholder until the original source modules can be recovered. See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
+Windows PowerShell:
+~~~powershell
+git clone https://github.com/roman181/NAI.git
+cd NAI
+.\scripts\setup.ps1
+~~~
 
-## Security
+Manuelle Installation und Smartphone-/Dashboard-Hinweise: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
-Do not expose the placeholder UI publicly. Never commit API keys, runtime memory, state files or workspace data. Node.js `vm` alone is not a hardened security boundary.
+## Dashboard
 
-## License
+- GitHub-Quelldatei: [index.html](index.html)
+- Dashboard-Datei: [ui/dashboard.html](ui/dashboard.html)
+- GitHub Pages (nach Aktivierung): https://roman181.github.io/NAI/
 
-Apache-2.0. See [LICENSE](LICENSE).
+Für GitHub Pages in den Repository-Einstellungen unter Pages die Veröffentlichung über einen Branch aktivieren: Branch `main`, Ordner `/(root)`. Die Veröffentlichung muss in GitHub aktiviert sein; dieses Repository allein kann die Pages-Einstellung nicht einschalten.
+
+## Projektstruktur
+
+~~~text
+agents/       Agentenprofile
+config/       Konfigurationsloader
+core/         Runtime-Einstieg (Platzhalter)
+docs/         Architektur, Installation und Status
+models/       Modelladapter-Grenze
+sandbox/      Sandbox-Grenze
+scripts/      Installations-/Prüfskripte
+skills/       Skill-Registry
+tests/        Scaffold-Tests
+tools/        Tool-Grenze
+ui/           Dashboard und UI-Server-Platzhalter
+~~~
+
+## Verfügbare Befehle
+
+~~~bash
+npm test          # Scaffold-Tests ausführen
+npm start         # derzeit absichtlich Platzhalter, endet mit Statuscode 2
+npm run ui        # derzeit Platzhalter-API, antwortet mit HTTP 503
+~~~
+
+## Sicherheit
+
+- Niemals echte API-Schlüssel, .env-Dateien, Laufzeitdaten oder Workspace-Inhalte committen.
+- UI- und Runtime-Platzhalter nicht als produktiven Dienst veröffentlichen.
+- Node.js `vm` ist für sich allein keine sichere Sandbox.
+- Vor Netzwerkexposition sind Authentifizierung, Autorisierung, Rate-Limits, Audit-Logs und ein Threat Model erforderlich.
+
+## Lizenz
+
+Apache-2.0. Siehe [LICENSE](LICENSE).
